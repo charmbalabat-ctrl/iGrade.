@@ -83,3 +83,35 @@ summary values, and CSV report averages use these shared calculations. The
 application-wide quarter selector is synchronized with the Gradebook quarter
 selector so the academic views show the same grading period. Data remains in
 browser localStorage; this is a frontend demonstration, not a shared database.
+
+
+## Run iGrade with Docker
+
+### Requirements
+- Docker Desktop or a compatible Docker Engine
+- Docker Compose
+
+### Build and start the application
+
+```bash
+docker compose up --build -d
+```
+
+### Access the application
+
+Open your browser and visit:
+
+http://localhost:8080
+
+### Check running containers
+
+```bash
+docker compose ps
+```
+
+### Stop the application
+
+```bash
+docker compose down
+```
+
