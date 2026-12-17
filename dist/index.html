@@ -1,0 +1,1111 @@
+<!doctype
+html>
+<html
+lang="en">
+<head>
+<meta
+charset="utf-8"><meta
+name="viewport"
+content="width=device-width,initial-scale=1"><meta
+name="theme-color"
+content="#fff4f8"><meta
+name="description"
+content="iGrade early academic risk prediction system for MSUN-IDS Junior High School."><link
+rel="icon"
+type="image/svg+xml"
+href="/favicon.svg">
+<title>iGrade | Early Academic Risk Prediction System</title>
+<script
+type="module"
+src="/src/main.ts"></script>
+<link
+rel="stylesheet"
+href="/src/style.css">
+</head>
+<body>
+<section
+id="portal">
+<div
+class="intro">
+<div
+class="portalbrand">iGrade<small>EARLY ACADEMIC RISK PREDICTION</small>
+</div>
+<div>
+<h1>Every learner.<br>A clearer picture.
+</h1>
+<p>One workspace for grades, performance analytics,<br>and thoughtful academic support.
+</p>
+</div>
+<footer>
+<p
+style="font-size:15px">MSUN-IDS · Academic Year 2026–2027
+</p>
+</footer>
+</div>
+<form
+class="loginbox"
+onsubmit="signIn(event)">
+<h2>Welcome back
+</h2>
+<p
+style="color:#947589">Sign in to your academic workspace.
+</p>
+<label
+for="loginEmail">Email address
+</label><input
+id="loginEmail"
+type="email"
+required
+placeholder="Enter your registered email"
+autocomplete="username">
+<label
+for="loginPassword">Password
+</label><input
+id="loginPassword"
+type="password"
+required
+autocomplete="current-password">
+<p
+id="loginError"
+role="alert"
+style="color:#b51655">
+</p><button>Sign in <span
+aria-hidden="true">→</span></button>
+</form>
+</section>
+<div
+class="app"
+hidden>
+<aside
+class="sidebar">
+<div
+class="brand">
+<div
+class="logo">i
+</div>
+<div><b>iGrade</b><small>EARLY ACADEMIC RISK PREDICTION</small>
+</div>
+</div>
+<div
+class="navscroll">
+<div
+class="navlabel">WORKSPACE
+</div>
+<button
+class="nav active"
+data-go="dashboard"><span
+class="ico">▦</span><span>Overview</span></button><button
+class="nav"
+data-go="classes"><span
+class="ico">▤</span><span>Classes & Subjects</span></button><button
+class="nav"
+data-go="studentInsights"><span
+class="ico">♙</span><span>Student Details</span></button><button
+class="nav"
+data-go="gradebook"><span
+class="ico">▦</span><span>Gradebook</span></button>
+<div
+class="navlabel">INTELLIGENCE
+</div><button
+class="nav"
+data-go="analytics"><span
+class="ico">⌁</span><span>Academic Indicators</span></button><button
+class="nav"
+data-go="risk"><span
+class="ico">◉</span><span>Risk Monitoring</span></button><button
+class="nav"
+data-go="reports"><span
+class="ico">▧</span><span>Reports</span></button>
+<div
+class="navlabel adminnav">ADMINISTRATION
+</div><button
+class="nav adminnav"
+data-go="users"><span
+class="ico">♧</span><span>User Management</span></button><button
+class="nav adminnav"
+data-go="audit"><span
+class="ico">☷</span><span>Audit Trail</span></button><button
+class="nav"
+data-go="settings"><span
+class="ico">⚙</span><span>Settings</span></button>
+</div>
+<div
+class="sidefoot">
+<div
+class="userbox">
+<div
+class="avatar">RD
+</div>
+<div><b
+id="sideName">Rafael De Gracia</b><small
+id="sideRole">Teacher account</small>
+</div>
+</div>
+</div>
+</aside>
+<main>
+<header
+class="topbar">
+<div
+class="crumb">Workspace&nbsp; / &nbsp;<b
+id="crumb">Overview</b>
+</div>
+<div
+class="topright"><select
+class="topselect"
+id="period"
+aria-label="Grading period"
+onchange="refreshAll()"><option>1st Quarter</option><option>2nd Quarter</option><option>3rd Quarter</option><option>4th Quarter</option></select><button
+class="btn secondary small"
+onclick="signOut()"
+aria-haspopup="dialog">Sign out</button><button
+class="iconbtn"
+aria-label="Notifications"
+onclick="toast('You are all caught up.')"
+title="Notifications">♧</button>
+</div>
+</header>
+<div
+class="content">
+<section
+class="screen active"
+id="dashboard">
+<div
+class="row">
+<div>
+<h1>Good day, Rafael.
+</h1>
+<p
+class="sub">Here is your academic snapshot for School Year 2026–2027.
+</p>
+</div><button
+class="btn"
+onclick="go('gradebook')">＋ Encode grades</button>
+</div>
+<div
+class="grid stats">
+<div
+class="card">
+<div
+class="stathead">Assigned students <span
+class="staticon">♙</span>
+</div>
+<div
+class="statnum"
+id="statStudents">42
+</div>
+<div
+class="trend"><span
+id="categoryTotals"></span>
+</div>
+</div>
+<div
+class="card">
+<div
+class="stathead">Class average <span
+class="staticon">⌁</span>
+</div>
+<div
+class="statnum"
+id="statAverage">86.4%
+</div>
+<div
+class="trend">Current grading period
+</div>
+</div>
+<div
+class="card">
+<div
+class="stathead">Students at risk <span
+class="staticon">◉</span>
+</div>
+<div
+class="statnum"
+id="statRisk">6
+</div>
+<div
+class="trend"
+style="color:var(--amber)">Requires teacher review
+</div>
+</div>
+<div
+class="card">
+<div
+class="stathead">Pending grade entries <span
+class="staticon">▤</span>
+</div>
+<div
+class="statnum"
+id="statPending">3
+</div>
+<div
+class="trend">Assessments awaiting completion
+</div>
+</div>
+</div>
+<div
+class="grid two">
+<div
+class="card">
+<div
+class="row">
+<h3
+class="title">Class performance overview
+</h3><span
+class="badge blue">Performance snapshot</span>
+</div>
+<div
+class="bars"
+id="dashBars">
+</div>
+<div
+class="legend"><span><i
+class="dot"></i>Class average</span><span><i
+class="dot"
+style="background:#9bc8ef"></i>Target reference</span>
+</div>
+</div>
+<div
+class="card">
+<h3
+class="title">Students requiring attention
+</h3>
+<div
+class="list"
+id="attentionList">
+</div><button
+class="btn soft small"
+style="margin-top:12px"
+onclick="go('risk')">View risk monitoring →</button>
+</div>
+</div>
+<div
+class="grid two"
+style="margin-top:15px">
+<div
+class="card">
+<h3
+class="title">My classes
+</h3>
+<div
+id="myClasses"
+class="list">
+</div>
+</div>
+<div
+class="card">
+<h3
+class="title">Recent activity
+</h3>
+<div
+id="recentActivity"
+class="list">
+</div>
+</div>
+</div>
+</section>
+
+<section
+class="screen"
+id="classes">
+<div
+class="row">
+<div>
+<h1>Classes & Subjects
+</h1>
+<p
+class="sub">Organize sections, subjects, teachers, and class rosters.
+</p>
+</div><button
+class="btn"
+onclick="openClass()">＋ Create class</button>
+</div>
+<div
+class="toolbar"><input
+class="search"
+id="classSearch"
+aria-label="Search classes or subjects"
+placeholder="⌕ Search class or subject…"
+oninput="renderClasses()"><select
+class="select"
+id="classGrade"
+aria-label="Filter classes by grade"
+onchange="renderClasses()"><option
+value="">All grade levels</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select><select
+class="select"
+id="classStatus"
+aria-label="Filter classes by status"
+onchange="renderClasses()"><option
+value="Active">Active classes</option><option
+value="Archived">Archived classes</option><option
+value="All">All classes</option></select>
+</div>
+<div
+class="grid three"
+id="classCards">
+</div>
+</section>
+<section
+class="screen"
+id="classDetail"><button
+class="btn secondary small"
+onclick="go('classes')">← Back to classes</button>
+<div
+class="row"
+style="margin:16px 0">
+<div>
+<h1
+id="classTitle">Class details
+</h1>
+<p
+class="sub"
+id="classMeta">
+</p>
+</div><button
+class="btn"
+onclick="go('gradebook')">Open gradebook</button>
+</div>
+<div
+class="grid two">
+<div
+class="card">
+<h3
+class="title">Class roster
+</h3>
+<div
+id="classRoster">
+</div>
+</div>
+<div
+class="card">
+<h3
+class="title">Class summary
+</h3>
+<div
+id="classSummary">
+</div>
+</div>
+</div>
+</section>
+<section
+class="screen"
+id="studentInsights">
+<div
+class="row">
+<div>
+<h1>Student Details
+</h1>
+<p
+class="sub">Review each learner’s overall academic standing, subject grades, and risk indicators within your accessible JHS classes.
+</p>
+</div><span
+class="badge blue">Grades 7–10 · JHS</span>
+</div>
+<div
+class="toolbar"
+aria-label="Student insight filters"><select
+class="select"
+id="insightGrade"
+aria-label="Filter by grade level"
+onchange="renderStudentInsights()"><option
+value="">All grade levels</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select><select
+class="select"
+id="insightSection"
+aria-label="Filter by section"
+onchange="renderStudentInsights()"><option
+value="">All sections</option><option
+value="A">Block A</option><option
+value="B">Block B</option></select><select
+class="select"
+id="insightSubject"
+aria-label="Filter by subject"
+onchange="renderStudentInsights()"><option
+value="">All subjects</option></select><input
+class="search"
+id="insightSearch"
+aria-label="Search students"
+placeholder="⌕ Search student name or ID…"
+oninput="renderStudentInsights()">
+</div>
+<div
+class="card">
+<div
+class="row">
+<div>
+<h3
+class="title"
+style="margin-bottom:4px">Students in selected scope
+</h3>
+<p
+class="muted"
+style="font-size:10px;margin:0">Select View to open a learner’s complete subject summary.
+</p>
+</div><span
+class="badge"
+id="insightStudentCount">0 students</span>
+</div>
+<div
+class="tablewrap"
+style="margin-top:12px">
+<table>
+<thead>
+<tr>
+<th>Student
+</th>
+<th>Grade & section
+</th>
+<th>Overall average
+</th>
+<th>Overall risk
+</th>
+<th>Support status
+</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody
+id="insightStudentRows">
+</tbody>
+</table>
+</div>
+</div>
+<div
+id="insightDetail"
+style="margin-top:16px">
+<div
+class="card empty">Choose a student to view their overall average, grades per subject, and academic risk indicators.
+</div>
+</div>
+<p
+class="footnote">Averages are calculated from recorded assessment results for the selected quarter. Risk labels use the current demonstration thresholds and are advisory, not machine-learning predictions.
+</p>
+</section>
+
+<section
+class="screen"
+id="gradebook">
+<div
+class="row">
+<div>
+<h1>Gradebook
+</h1>
+<p
+class="sub">Record assessment scores and review computed grade summaries.
+</p>
+</div><button
+class="btn"
+onclick="openAssessment()">＋ New assessment</button>
+</div>
+<div
+class="toolbar"><select
+class="select"
+id="gradeClass"
+aria-label="Select class"
+onchange="renderGradebook()"></select><select
+class="select"
+id="gradeQuarter"
+aria-label="Select quarter"
+onchange="changeGradeQuarter()"><option
+value="Q1">1st Quarter</option><option
+value="Q2">2nd Quarter</option><option
+value="Q3">3rd Quarter</option><option
+value="Q4">4th Quarter</option></select><select
+class="select"
+id="gradeAssessment"
+aria-label="Filter by assessment"
+onchange="renderGradebook()"><option
+value="">All assessments</option></select><button
+class="btn secondary"
+onclick="exportCSV('grades')">Export gradebook</button>
+</div>
+<div
+class="card">
+<div
+class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Student
+</th>
+<th>Assessment
+</th>
+<th>Score
+</th>
+<th>Max score
+</th>
+<th>Percentage
+</th>
+<th>Computed average
+</th>
+<th>Save
+</th>
+</tr>
+</thead>
+<tbody
+id="gradeRows">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section
+class="screen"
+id="analytics">
+<h1>Academic Indicators
+</h1>
+<p
+class="sub">Explore academic trends, class distributions, and assessment outcomes.
+</p>
+<div
+class="toolbar"><select
+class="select"
+id="analyticsClass"
+aria-label="Filter academic indicators by class"
+onchange="renderAnalytics()"><option
+value="">All classes</option></select>
+</div>
+<div
+class="grid stats">
+<div
+class="card">
+<div
+class="stathead">Overall average
+</div>
+<div
+class="statnum"
+id="anaAvg">86.4%
+</div>
+<div
+class="trend">Based on recorded assessment scores
+</div>
+</div>
+<div
+class="card">
+<div
+class="stathead">Highest performing class
+</div>
+<div
+class="statnum"
+style="font-size:19px"
+id="anaHigh">Grade 8-A
+</div>
+<div
+class="trend">By current average
+</div>
+</div>
+<div
+class="card">
+<div
+class="stathead">Students improving
+</div>
+<div
+class="statnum">—
+</div>
+<div
+class="trend">No historical comparison data
+</div>
+</div>
+<div
+class="card">
+<div
+class="stathead">Students declining
+</div>
+<div
+class="statnum">—
+</div>
+<div
+class="trend"
+style="color:var(--amber)">No historical comparison data
+</div>
+</div>
+</div>
+<div
+class="grid two">
+<div
+class="card">
+<h3
+class="title">Grade distribution
+</h3>
+<div
+id="distribution"
+class="bars">
+</div>
+</div>
+<div
+class="card">
+<h3
+class="title">Performance indicators
+</h3>
+<div
+id="indicatorList"
+class="list">
+</div>
+</div>
+</div>
+<div
+class="card"
+style="margin-top:15px">
+<h3
+class="title">Interpretation
+</h3>
+<p
+class="muted"
+style="font-size:11px;line-height:1.7">Performance summaries provide an overview of recorded academic results and support informed teacher review.
+</p>
+</div>
+</section>
+<section
+class="screen"
+id="risk">
+<div
+class="row">
+<div>
+<h1>Risk Monitoring
+</h1>
+<p
+class="sub">Review students who may benefit from additional academic support.
+</p>
+</div><button
+class="btn"
+onclick="recalculateRisk()">↻ Recalculate indicators</button>
+</div>
+<div
+class="grid stats">
+<div
+class="card clickable-stat"
+role="button"
+tabindex="0"
+onclick="setRiskFilter('High')"
+onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setRiskFilter('High')}">
+<div
+class="stathead">High risk
+</div>
+<div
+class="statnum"
+id="riskHigh">2
+</div><span
+class="badge red">Priority review</span>
+</div>
+<div
+class="card clickable-stat"
+role="button"
+tabindex="0"
+onclick="setRiskFilter('Moderate')"
+onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setRiskFilter('Moderate')}">
+<div
+class="stathead">Moderate risk
+</div>
+<div
+class="statnum"
+id="riskModerate">4
+</div><span
+class="badge amber">Monitor</span>
+</div>
+<div
+class="card clickable-stat"
+role="button"
+tabindex="0"
+onclick="setRiskFilter('Low')"
+onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setRiskFilter('Low')}">
+<div
+class="stathead">Low risk
+</div>
+<div
+class="statnum"
+id="riskLow">36
+</div><span
+class="badge">Stable indicator</span>
+</div>
+<div
+class="card clickable-stat"
+role="button"
+tabindex="0"
+onclick="setRiskFilter('review')"
+onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setRiskFilter('review')}">
+<div
+class="stathead">Awaiting teacher review
+</div>
+<div
+class="statnum"
+id="riskReview">3
+</div><span
+class="badge blue">Action needed</span>
+</div>
+</div>
+<div
+class="toolbar"><input
+class="search"
+id="riskSearch"
+aria-label="Search risk monitoring records"
+placeholder="⌕ Search student…"
+oninput="renderRisk()"><select
+class="select"
+id="riskGrade"
+aria-label="Filter by grade level"
+onchange="updateRiskSections()"><option
+value="">All grade levels</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select><select
+class="select"
+id="riskSection"
+aria-label="Filter by block"
+onchange="updateRiskSubjects()"><option
+value="">All blocks</option><option
+value="A">Block A</option><option
+value="B">Block B</option></select><select
+class="select"
+id="riskSubject"
+aria-label="Filter by subject"
+onchange="renderRisk()"><option
+value="">All subjects</option></select><select
+class="select"
+id="riskLevel"
+aria-label="Filter by risk level"
+onchange="renderRisk()"><option
+value="">All risk levels</option><option>High</option><option>Moderate</option><option>Low</option></select>
+</div>
+<div
+class="card">
+<div
+class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Student
+</th>
+<th>Class
+</th>
+<th>Risk level
+</th>
+<th>Primary indicator
+</th>
+<th>Review status
+</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody
+id="riskRows">
+</tbody>
+</table>
+</div>
+</div>
+<p
+class="footnote">Academic risk indicators are advisory and support teacher review. Final academic decisions remain with authorized school personnel.
+</p>
+</section>
+<section
+class="screen"
+id="riskDetail"><button
+class="btn secondary small"
+onclick="go('risk')">← Back to monitoring</button>
+<div
+class="row"
+style="margin:16px 0">
+<div>
+<h1
+id="riskStudentName">Risk review
+</h1>
+<p
+class="sub"
+id="riskStudentMeta">
+</p>
+</div><span
+class="badge red"
+id="riskStudentBadge">High risk</span>
+</div>
+<div
+class="grid two">
+<div
+class="card">
+<h3
+class="title">Contributing indicators
+</h3>
+<div
+id="riskFactors"
+class="list">
+</div>
+<div
+class="notice"
+style="margin-top:14px">Indicators are prompts for professional review, not diagnoses. Verify the underlying records and consider relevant context before deciding on support.
+</div>
+</div>
+<div
+class="card">
+<h3
+class="title">Teacher review & follow-up
+</h3>
+<div
+class="formgrid">
+<div
+class="field full">
+<label>Review status
+</label><select
+id="reviewStatus"><option>For teacher review</option><option>Reviewed</option><option>Support initiated</option><option>Follow-up scheduled</option><option>Resolved / monitor</option></select>
+</div>
+<div
+class="field full">
+<label>Teacher notes
+</label><textarea
+id="reviewNotes"
+placeholder="Record review observations and agreed support…"></textarea>
+</div>
+<div
+class="field full">
+<label>Follow-up date
+</label><input
+type="date"
+id="followDate">
+</div>
+</div><button
+class="btn"
+style="margin-top:14px"
+onclick="saveRiskReview()">Save review</button>
+</div>
+</div>
+</section>
+<section
+class="screen"
+id="reports">
+<div
+class="row">
+<div>
+<h1>Reports
+</h1>
+<p
+class="sub">Choose the information and privacy level for each report before generating it.
+</p>
+</div><button
+class="btn"
+onclick="generateReport()">＋ Generate report</button>
+</div>
+<div
+class="card"
+style="margin-top:15px">
+<h3
+class="title">Recent report activity
+</h3>
+<div
+id="reportHistory"
+class="list">
+</div>
+</div>
+<p
+class="footnote">CSV exports are generated from the records currently available in this browser workspace.
+</p>
+</section>
+<section
+class="screen"
+id="users">
+<div
+class="row">
+<div>
+<h1>User Management
+</h1>
+<p
+class="sub">Manage user accounts and role assignments.
+</p>
+</div>
+</div>
+<div
+class="card">
+<div
+class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Name
+</th>
+<th>Email
+</th>
+<th>Role
+</th>
+<th>Status
+</th>
+</tr>
+</thead>
+<tbody
+id="userRows">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section
+class="screen"
+id="audit">
+<h1>Audit Trail
+</h1>
+<p
+class="sub">Review recent activity in the academic workspace.
+</p>
+<div
+class="toolbar"><input
+class="search"
+id="auditSearch"
+aria-label="Search audit activity"
+placeholder="⌕ Search user or activity…"
+oninput="renderAudit()"><button
+class="btn secondary"
+onclick="exportCSV('audit')">Export log</button>
+</div>
+<div
+class="card">
+<div
+class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Timestamp
+</th>
+<th>User
+</th>
+<th>Activity
+</th>
+<th>Record
+</th>
+<th>Details
+</th>
+</tr>
+</thead>
+<tbody
+id="auditRows">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section
+class="screen"
+id="settings">
+<h1>Profile Settings
+</h1>
+<p
+class="sub">Update the account details used in this demo workspace.
+</p>
+<div
+class="card"
+style="max-width:760px">
+<h3
+class="title">Account information
+</h3>
+<div
+class="formgrid">
+<div
+class="field">
+<label
+for="settingName">Full name
+</label><input
+id="settingName"
+autocomplete="name"
+required>
+</div>
+<div
+class="field">
+<label
+for="settingEmail">Email address
+</label><input
+id="settingEmail"
+type="email"
+autocomplete="email"
+required>
+</div>
+<div
+class="field">
+<label
+for="settingRole">Account role
+</label><input
+id="settingRole"
+readonly
+aria-readonly="true">
+</div>
+</div><hr
+style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<h3
+class="title">SCI-CUR grading components
+</h3>
+<p
+class="muted"
+style="font-size:12px;line-height:1.6">Editable demo template. Confirm the official SCI-CUR component percentages with the school before using this as an institutional grading policy. The weights must total 100%.
+</p>
+<div
+class="formgrid">
+<div
+class="field">
+<label
+for="weightWW">Written Work (%)
+</label><input
+id="weightWW"
+type="number"
+min="0"
+max="100"
+required>
+</div>
+<div
+class="field">
+<label
+for="weightPT">Performance Tasks (%)
+</label><input
+id="weightPT"
+type="number"
+min="0"
+max="100"
+required>
+</div>
+<div
+class="field">
+<label
+for="weightQA">Quarterly Assessment (%)
+</label><input
+id="weightQA"
+type="number"
+min="0"
+max="100"
+required>
+</div>
+</div><button
+class="btn"
+style="margin-top:15px"
+type="button"
+onclick="saveSettings()">Save settings</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<div
+class="modalback"
+id="modalBack"
+role="dialog"
+aria-modal="true"
+aria-labelledby="modalTitle"
+aria-hidden="true"
+inert
+onclick="if(event.target===this)closeModal()">
+<div
+class="modal">
+<div
+class="modalhead">
+<h2
+id="modalTitle">Form
+</h2><button
+class="close"
+type="button"
+aria-label="Close dialog"
+onclick="closeModal()">✕</button>
+</div>
+<div
+id="modalBody">
+</div>
+</div>
+</div>
+<div
+class="toast"
+id="toast"
+role="status"
+aria-live="polite"
+aria-atomic="true">
+</div>
+</body>
+</html>

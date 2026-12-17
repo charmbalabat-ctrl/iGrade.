@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private user data
+users.json
+data/*.json
+data/*.tmp
+
+# System files
+.DS_Store
+
+data/*.json
+data/*.tmp
